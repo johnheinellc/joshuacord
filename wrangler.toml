@@ -1,4 +1,7 @@
 name = "joshuacord"
+# Serves only /api/* (the About page's live counter). Pages and images are
+# served straight from dist/ before this script runs.
+main = "worker/index.js"
 compatibility_date = "2025-01-01"
 
 # Set your Cloudflare account ID here to allow `wrangler deploy` from CI
@@ -7,3 +10,13 @@ account_id = "c8b7724850cfee960735b2df91e9255f"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+
+# Stores the live counter so it never resets (see worker/index.js).
+[[durable_objects.bindings]]
+name = "PRAYER_COUNTER"
+class_name = "PrayerCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PrayerCounter"]

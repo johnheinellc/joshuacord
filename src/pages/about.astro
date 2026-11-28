@@ -1,5 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { PRAYER_COUNT_START } from '../data/prayer-counter';
+
+// Shown until the live count loads (src/scripts/prayer-counter.ts replaces it).
+const startCompact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(PRAYER_COUNT_START);
+const startFull = new Intl.NumberFormat('en-US').format(PRAYER_COUNT_START);
 ---
 
 <Layout
@@ -73,8 +78,10 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="font-display text-4xl text-dark mb-4">Our Mission</h2>
       <div class="w-12 h-0.5 bg-brand mx-auto mb-10"></div>
 
+      <!-- Each card reveals a panel on hover (desktop), on tap (touch) or when its button
+           gets keyboard focus. The Prayer card's live count comes from src/scripts/prayer-counter.ts. -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left mt-4">
-        <div class="bg-sand p-8 border-t-4 border-brand shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-brand-dark)_25%,transparent)]">
+        <div class="mission-card relative overflow-hidden cursor-pointer flex flex-col min-h-80 bg-sand p-8 border-t-4 border-brand shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-brand-dark)_25%,transparent)]">
           <div class="w-10 h-10 bg-brand/10 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -85,9 +92,26 @@ import Layout from '../layouts/Layout.astro';
             We lift persecuted believers before God and mobilize the global church
             to intercede on their behalf. Prayer is not a last resort — it is our first response.
           </p>
+          <div class="mt-auto pt-6">
+            <p class="font-display text-4xl text-brand leading-none" data-prayer-count="compact">{startCompact}</p>
+            <p class="text-dark/50 text-xs uppercase tracking-wide mt-2">Times our community has stood with them</p>
+          </div>
+
+          <div class="mission-reveal absolute inset-0 flex flex-col items-center justify-center text-center bg-brand text-white p-8">
+            <p class="text-white/70 text-xs font-medium tracking-[0.2em] uppercase mb-3">Stand With Them</p>
+            <p class="font-display text-6xl leading-none mb-3" data-prayer-count="full">{startFull}</p>
+            <p class="text-white/80 text-sm leading-relaxed mb-6">times our community has stood with persecuted believers</p>
+            <button
+              type="button"
+              data-pray-button
+              class="bg-white text-brand hover:bg-sand aria-disabled:bg-white/85 aria-disabled:cursor-default px-6 py-3 text-sm font-medium tracking-wide transition-colors"
+            >
+              Add My Prayer
+            </button>
+          </div>
         </div>
 
-        <div class="bg-sand p-8 border-t-4 border-brand shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-brand-dark)_25%,transparent)]">
+        <div class="mission-card relative overflow-hidden cursor-pointer flex flex-col min-h-80 bg-sand p-8 border-t-4 border-brand shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-brand-dark)_25%,transparent)]">
           <div class="w-10 h-10 bg-brand/10 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -98,9 +122,19 @@ import Layout from '../layouts/Layout.astro';
             Persecution often means job loss, displacement, and an inability to provide for families.
             We work to deliver tangible help to those in need.
           </p>
+          <p class="mt-auto pt-6 text-brand text-xs font-medium tracking-[0.2em] uppercase" aria-hidden="true">Give Today →</p>
+
+          <div class="mission-reveal absolute inset-0 flex flex-col items-center justify-center text-center bg-brand text-white p-8">
+            <p class="text-white/70 text-xs font-medium tracking-[0.2em] uppercase mb-3">Practical Help</p>
+            <p class="font-display text-4xl leading-tight mb-3">Meet Real Needs</p>
+            <p class="text-white/80 text-sm leading-relaxed mb-6">Food, shelter, and essential aid for families displaced by persecution.</p>
+            <a href="/donate" class="bg-white text-brand hover:bg-sand px-6 py-3 text-sm font-medium tracking-wide transition-colors">
+              Give Today
+            </a>
+          </div>
         </div>
 
-        <div class="bg-sand p-8 border-t-4 border-brand shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-brand-dark)_25%,transparent)]">
+        <div class="mission-card relative overflow-hidden cursor-pointer flex flex-col min-h-80 bg-sand p-8 border-t-4 border-brand shadow-[inset_0_0_40px_color-mix(in_srgb,var(--color-brand-dark)_25%,transparent)]">
           <div class="w-10 h-10 bg-brand/10 flex items-center justify-center mb-5">
             <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
@@ -108,9 +142,19 @@ import Layout from '../layouts/Layout.astro';
           </div>
           <h3 class="font-display text-xl text-dark mb-3">Advocacy</h3>
           <p class="text-dark/65 text-sm leading-relaxed">
-            Through documentary films, public awareness campaigns, and direct outreach,
+            Through films, public awareness campaigns, and direct outreach,
             we give a voice to those whose voices have been silenced.
           </p>
+          <p class="mt-auto pt-6 text-brand text-xs font-medium tracking-[0.2em] uppercase" aria-hidden="true">Watch Our Films →</p>
+
+          <div class="mission-reveal absolute inset-0 flex flex-col items-center justify-center text-center bg-brand text-white p-8">
+            <p class="text-white/70 text-xs font-medium tracking-[0.2em] uppercase mb-3">Films &amp; Media</p>
+            <p class="font-display text-4xl leading-tight mb-3">Amplify Their Voices</p>
+            <p class="text-white/80 text-sm leading-relaxed mb-6">Films that carry the stories of persecuted believers to the world.</p>
+            <a href="/media" class="bg-white text-brand hover:bg-sand px-6 py-3 text-sm font-medium tracking-wide transition-colors">
+              Watch Our Films
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -370,4 +414,46 @@ import Layout from '../layouts/Layout.astro';
     window.location.href = `mailto:${contactForm.dataset.recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     if (contactStatus) contactStatus.hidden = false;
   });
+
+  // Our Mission cards: a tap or click on the card (not on its button) opens or closes its panel.
+  document.querySelectorAll<HTMLElement>('.mission-card').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a, button')) return;
+      const open = !card.classList.contains('is-open');
+      document.querySelectorAll('.mission-card.is-open').forEach((other) => other.classList.remove('is-open'));
+      card.classList.toggle('is-open', open);
+    });
+    card.addEventListener('mouseleave', () => card.classList.remove('is-open'));
+  });
 </script>
+
+<style>
+  /* Our Mission card panels. Hidden panels stay focusable, so tabbing to a card's
+     button reveals the panel (:focus-within). Hover only applies to devices that
+     really hover; touch devices use the tap toggle (.is-open) above. */
+  .mission-reveal {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.75rem);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  @media (hover: hover) {
+    .mission-card:hover .mission-reveal {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+  }
+  .mission-card:focus-within .mission-reveal,
+  .mission-card.is-open .mission-reveal {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mission-reveal {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
